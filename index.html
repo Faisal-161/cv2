@@ -7,7 +7,7 @@
   <meta name="description" content="Md Faisal Islam — AI Engineer with 3 years across applied ML research and production engineering: RAG, multi-agent systems, MCP tool servers, LLM evaluation and hallucination mitigation. Open to remote roles.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -15,8 +15,9 @@
 
   <!-- Navigation -->
   <header class="site-header">
+    <div class="progress" aria-hidden="true"><span></span></div>
     <nav class="nav container">
-      <a href="#top" class="brand">M. F. Islam</a>
+      <a href="#top" class="brand">Faisal Islam</a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
@@ -38,34 +39,47 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="eyebrow">AI Engineer · ML Research &amp; Development · LLMs, RAG &amp; AI Agents</p>
+          <div class="id-row">
+            <img src="pic/picture1.jpg" alt="Portrait of Md Faisal Islam" class="avatar">
+            <p class="role">AI Engineer<span>ML research and development</span></p>
+          </div>
           <h1>Md Faisal Islam</h1>
           <p class="lead">
-            I design, evaluate and ship LLM systems end to end &mdash; Retrieval-Augmented Generation,
-            multi-agent systems on LangGraph and MCP tool servers &mdash; with a focus on rigorous evaluation
-            and hallucination mitigation. Based in Dhaka, open to remote.
+            I build LLM systems that show their work: retrieval-augmented generation, multi-agent systems on
+            LangGraph and MCP tool servers, with evaluation and hallucination checks built in from day one.
           </p>
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#projects" class="btn btn-primary">See projects</a>
             <a href="Md_Faisal_Islam_AI_Engineer_Resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf"></i> Download CV</a>
-            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
           </div>
           <ul class="social">
             <li><a href="https://www.linkedin.com/in/faisal1610/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
             <li><a href="https://github.com/Faisal-161" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
             <li><a href="mailto:faisalislam1610@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
-            <li><a href="https://www.facebook.com/faisal.islam.1610/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
           </ul>
+          <p class="avail"><span class="dot"></span>Based in Dhaka, open to remote roles</p>
         </div>
-        <div class="hero-photo">
-          <img src="pic/picture1.jpg" alt="Portrait of Md Faisal Islam">
-        </div>
+
+        <figure class="trace" aria-label="Illustration of how MedTrace checks an answer before showing it">
+          <figcaption class="trace-head">
+            <span class="trace-title">How MedTrace checks an answer</span>
+            <button class="trace-replay" type="button" aria-label="Replay the answer check"><i class="fa-solid fa-rotate-right"></i> Replay</button>
+          </figcaption>
+          <ol class="trace-steps">
+            <li data-kind="query"><span class="k">ask</span> <span>What is the usual first-line drug for type 2 diabetes?</span></li>
+            <li data-kind="step"><span class="k">retrieve</span> <span>BM25 + dense search, merged by rank fusion <em>6 passages</em></span></li>
+            <li data-kind="step"><span class="k">draft</span> <span>2 claims written from the passages</span></li>
+            <li data-kind="ok"><span class="k">verify</span> <span><span class="claim">"Metformin is usually first-line"</span> <b>supported [2]</b></span></li>
+            <li data-kind="flag"><span class="k">verify</span> <span><span class="claim">"Metformin cures diabetes"</span> <b>no evidence, removed</b></span></li>
+            <li data-kind="ok"><span class="k">eval gate</span> <span>citation check passed <b>answer shown</b></span></li>
+          </ol>
+        </figure>
       </div>
       <div class="container stats">
-        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Years in ML &amp; engineering</span></div>
-        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Open-source LLM agent projects</span></div>
-        <div class="stat"><span class="stat-num">5</span><span class="stat-label">Student research projects led</span></div>
-        <div class="stat"><span class="stat-num">1</span><span class="stat-label">Peer-reviewed publication</span></div>
+        <div class="stat"><span class="stat-num" data-count="3">3</span><span class="stat-label">Years across ML research and engineering</span></div>
+        <div class="stat"><span class="stat-num" data-count="3">3</span><span class="stat-label">Open-source LLM agent projects</span></div>
+        <div class="stat"><span class="stat-num" data-count="5">5</span><span class="stat-label">Student research projects led</span></div>
+        <div class="stat"><span class="stat-num" data-count="1">1</span><span class="stat-label">Peer-reviewed publication</span></div>
       </div>
     </section>
 
@@ -151,40 +165,44 @@
           <article class="card project">
             <span class="status status-ready">Live demo</span>
             <h4>MedTrace</h4>
-            <p class="subtitle">Citation-Grounded Medical RAG · Python, FastAPI, Streamlit, Docker</p>
+            <p class="subtitle">Citation-Grounded Medical RAG</p>
+            <p class="stack">Python, FastAPI, Streamlit, Docker</p>
             <ul>
               <li>Hybrid BM25 + dense retrieval merged by reciprocal rank fusion.</li>
               <li>Per-sentence citation verification, a knowledge-graph claim check and abstention when evidence is weak, so unsupported claims never reach the user.</li>
               <li>CI runs an eval quality gate on every commit.</li>
             </ul>
-            <p><a href="https://medtrace-faisal.streamlit.app" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live demo</a> &middot;
-               <a href="https://github.com/Faisal-161/medtrace" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a></p>
+            <p class="links"><a href="https://medtrace-faisal.streamlit.app" target="_blank" rel="noopener" class="plink"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live demo</a>
+               <a href="https://github.com/Faisal-161/medtrace" target="_blank" rel="noopener" class="plink"><i class="fa-brands fa-github"></i> Code</a></p>
           </article>
           <article class="card project">
             <span class="status status-review">Open source</span>
             <h4>DocFlow Agent</h4>
-            <p class="subtitle">Agentic Invoice Processing · Python, Claude API, MCP, OCR</p>
+            <p class="subtitle">Agentic Invoice Processing</p>
+            <p class="stack">Python, Claude API, MCP, OCR</p>
             <ul>
               <li>LLM agent that turns invoices into human-approved payment actions using Tesseract OCR, schema-forced Claude extraction and tool calling against an ERP.</li>
               <li>ERP tools exposed through an MCP server, with a code-defined policy layer that overrides unsafe LLM suggestions: 0 unsafe approvals across 100 synthetic invoices.</li>
               <li>Dev vs. held-out evals exposed a 100% to 24% accuracy drop on an unseen invoice layout, traced to extraction, not decision logic.</li>
             </ul>
-            <p><a href="https://github.com/Faisal-161/docflow-agent" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a></p>
+            <p class="links"><a href="https://github.com/Faisal-161/docflow-agent" target="_blank" rel="noopener" class="plink"><i class="fa-brands fa-github"></i> Code</a></p>
           </article>
           <article class="card project">
             <span class="status status-review">Open source</span>
             <h4>Diligence Agents</h4>
-            <p class="subtitle">Multi-Agent Vendor Due Diligence · Python, LangGraph, Pydantic</p>
+            <p class="subtitle">Multi-Agent Vendor Due Diligence</p>
+            <p class="stack">Python, LangGraph, Pydantic</p>
             <ul>
               <li>Planner, human plan approval (interrupt + checkpointer), parallel researchers, analyst and a critic loop with code-level claim verification.</li>
               <li>Benchmarked against a single agent: 6/6 vs. 4/6 correct decisions and 0 vs. 39 wrong-company citations, at 2.3x the cost.</li>
             </ul>
-            <p><a href="https://github.com/Faisal-161/diligence-agents" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a></p>
+            <p class="links"><a href="https://github.com/Faisal-161/diligence-agents" target="_blank" rel="noopener" class="plink"><i class="fa-brands fa-github"></i> Code</a></p>
           </article>
           <article class="card project">
             <span class="status status-ready">Manuscript ready for submission</span>
             <h4>Generative Dye Design</h4>
-            <p class="subtitle">GNN-Guided Evolutionary Search · Python, Graph Neural Networks</p>
+            <p class="subtitle">GNN-Guided Evolutionary Search</p>
+            <p class="stack">Python, Graph Neural Networks</p>
             <p>Co-developed a hybrid GNN-guided evolutionary model for generative molecular design of dyes, working with 2 PhD researchers.</p>
           </article>
         </div>
@@ -199,7 +217,7 @@
 
         <div class="grid">
           <article class="card project">
-            <span class="status status-review">Under review · BMC (Springer)</span>
+            <span class="status status-review">Under review at BMC (Springer)</span>
             <h4>Ensemble-Explainability Framework for Breast Cancer Classification</h4>
             <p class="subtitle">A Rigorous Ensemble-Explainability Framework</p>
             <p>Developing ensemble classifiers with integrated SHAP/LIME explainability for histopathological analysis.</p>
@@ -240,7 +258,7 @@
 
         <div class="grid">
           <article class="card project">
-            <span class="status status-ready">Ready · MDPI Sensors</span>
+            <span class="status status-ready">Ready for MDPI Sensors</span>
             <h4>Resilient Harvest</h4>
             <p class="subtitle">Liquid Neural Networks for Robust Crop Yield Prediction Under Severe Sensor Failure</p>
             <p>Mentoring a student on LNN architectures for agricultural IoT resilience.</p>
@@ -252,13 +270,13 @@
             <p>Guiding a student on multimodal ViT design, fairness constraints, and dermatological benchmarks.</p>
           </article>
           <article class="card project">
-            <span class="status status-review">Under submission · First author</span>
+            <span class="status status-review">Under submission, first author</span>
             <h4>Edge-SkyNet</h4>
             <p class="subtitle">An Uncertainty-Aware Lightweight Network for Real-Time On-Board Satellite Image De-Clouding</p>
             <p>Supervising one undergraduate student and one faculty collaborator on lightweight CNN design and uncertainty quantification.</p>
           </article>
           <article class="card project">
-            <span class="status status-progress">Ongoing · First author</span>
+            <span class="status status-progress">Ongoing, first author</span>
             <h4>Path-GAT</h4>
             <p class="subtitle">Biological Pathway-Aware Graph Attention Networks for Interpretable Multi-Omics Cancer Survival Prediction</p>
             <p>Mentoring one student and one faculty member on GAT architecture for multi-omics survival analysis.</p>
@@ -300,7 +318,7 @@
           <div class="thesis-head">
             <div>
               <h4>A Deep Learning Approach on Bengali News Classification using GRU</h4>
-              <p class="muted">April 2023 – September 2023 · National University, Bangladesh</p>
+              <p class="muted">April – September 2023, National University, Bangladesh</p>
             </div>
             <span class="metric">83%<small>test accuracy</small></span>
           </div>
@@ -308,7 +326,7 @@
             <li>Developed a Bengali text classification model using a Gated Recurrent Unit (GRU) network.</li>
             <li>Authored and defended a full thesis demonstrating end-to-end NLP methodology and academic writing.</li>
           </ul>
-          <button class="btn btn-ghost btn-sm pdf-toggle" aria-expanded="false"><i class="fa-regular fa-file-pdf"></i> Preview Thesis PDF</button>
+          <button class="btn btn-ghost btn-sm pdf-toggle" aria-expanded="false"><i class="fa-regular fa-file-pdf"></i> Preview thesis PDF</button>
           <div class="pdf-preview" hidden>
             <iframe src="Project%20main%20file.pdf" title="Undergraduate thesis PDF"></iframe>
           </div>
@@ -380,9 +398,9 @@
 
         <h3 class="sub-title">Training &amp; Certification</h3>
         <ul class="cert-list">
-          <li><i class="fa-solid fa-certificate"></i><span><strong>Generative AI with Large Language Models</strong> &middot; Coursera, 2024</span></li>
-          <li><i class="fa-solid fa-certificate"></i><span><strong>Natural Language Processing with Classification and Vector Spaces</strong> &middot; Coursera, 2024</span></li>
-          <li><i class="fa-solid fa-certificate"></i><span><strong>Structuring Machine Learning Projects</strong> &middot; Coursera, 2024</span></li>
+          <li><i class="fa-solid fa-certificate"></i><span><strong>Generative AI with Large Language Models</strong>, Coursera, 2024</span></li>
+          <li><i class="fa-solid fa-certificate"></i><span><strong>Natural Language Processing with Classification and Vector Spaces</strong>, Coursera, 2024</span></li>
+          <li><i class="fa-solid fa-certificate"></i><span><strong>Structuring Machine Learning Projects</strong>, Coursera, 2024</span></li>
         </ul>
       </div>
     </section>
