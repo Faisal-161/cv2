@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -60,19 +60,38 @@
           <p class="avail"><span class="dot"></span>Based in Dhaka, open to remote roles</p>
         </div>
 
-        <figure class="trace" aria-label="Illustration of how MedTrace checks an answer before showing it">
+        <figure class="trace" aria-label="Illustrations of how my projects check AI output before it is used">
           <figcaption class="trace-head">
-            <span class="trace-title">How MedTrace checks an answer</span>
-            <button class="trace-replay" type="button" aria-label="Replay the answer check"><i class="fa-solid fa-rotate-right"></i> Replay</button>
+            <div class="trace-tabs" role="tablist" aria-label="Choose a project">
+              <button class="trace-tab" role="tab" type="button" aria-selected="true" aria-controls="tr-med" id="tab-med">MedTrace</button>
+              <button class="trace-tab" role="tab" type="button" aria-selected="false" aria-controls="tr-doc" id="tab-doc">DocFlow Agent</button>
+            </div>
+            <button class="trace-replay" type="button" aria-label="Replay this check"><i class="fa-solid fa-rotate-right"></i> Replay</button>
           </figcaption>
-          <ol class="trace-steps">
-            <li data-kind="query"><span class="k">ask</span> <span>What is the usual first-line drug for type 2 diabetes?</span></li>
-            <li data-kind="step"><span class="k">retrieve</span> <span>BM25 + dense search, merged by rank fusion <em>6 passages</em></span></li>
-            <li data-kind="step"><span class="k">draft</span> <span>2 claims written from the passages</span></li>
-            <li data-kind="ok"><span class="k">verify</span> <span><span class="claim">"Metformin is usually first-line"</span> <b>supported [2]</b></span></li>
-            <li data-kind="flag"><span class="k">verify</span> <span><span class="claim">"Metformin cures diabetes"</span> <b>no evidence, removed</b></span></li>
-            <li data-kind="ok"><span class="k">eval gate</span> <span>citation check passed <b>answer shown</b></span></li>
-          </ol>
+          <div class="trace-body">
+          <div class="trace-panel" id="tr-med" role="tabpanel" aria-labelledby="tab-med">
+            <p class="trace-sub">How an answer is checked before it is shown</p>
+            <ol class="trace-steps">
+              <li data-kind="query"><span class="k">ask</span> <span>What is the usual first-line drug for type 2 diabetes?</span></li>
+              <li data-kind="step"><span class="k">retrieve</span> <span>BM25 + dense search, merged by rank fusion <em>6 passages</em></span></li>
+              <li data-kind="step"><span class="k">draft</span> <span>2 claims written from the passages</span></li>
+              <li data-kind="ok"><span class="k">verify</span> <span><span class="claim">"Metformin is usually first-line"</span> <b>supported [2]</b></span></li>
+              <li data-kind="flag"><span class="k">verify</span> <span><span class="claim">"Metformin cures diabetes"</span> <b>no evidence, removed</b></span></li>
+              <li data-kind="ok"><span class="k">eval gate</span> <span>citation check passed <b>answer shown</b></span></li>
+            </ol>
+          </div>
+          <div class="trace-panel" id="tr-doc" role="tabpanel" aria-labelledby="tab-doc" hidden>
+            <p class="trace-sub">How an invoice becomes a safe payment action</p>
+            <ol class="trace-steps">
+              <li data-kind="query"><span class="k">invoice</span> <span>INV-2291, Acme Supplies, $18,400</span></li>
+              <li data-kind="step"><span class="k">ocr</span> <span>Tesseract reads the scanned page</span></li>
+              <li data-kind="step"><span class="k">extract</span> <span>Claude fills a fixed schema <em>vendor, PO number, total</em></span></li>
+              <li data-kind="ok"><span class="k">match</span> <span>PO-7781 found through the ERP's MCP tool <b>amounts agree</b></span></li>
+              <li data-kind="flag"><span class="k">agent</span> <span><span class="claim">"Approve and pay now"</span> <b>over the $10k limit, blocked by policy</b></span></li>
+              <li data-kind="ok"><span class="k">outcome</span> <span>sent to a person for approval <b>no unsafe payment</b></span></li>
+            </ol>
+          </div>
+          </div>
         </figure>
       </div>
       <div class="container stats">
@@ -426,6 +445,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=2"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>

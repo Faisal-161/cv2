@@ -74,37 +74,55 @@ const countObs = new IntersectionObserver(entries => {
 }, { threshold: 0.6 });
 counters.forEach(c => countObs.observe(c));
 
-// Answer-check panel: plays once on load, replays on request
+// Answer-check panel: plays once on load, replays on request, tabs switch projects
 const trace = document.querySelector('.trace');
 if (trace) {
-  const steps = [...trace.querySelectorAll('.trace-steps li')];
+  const tabs = [...trace.querySelectorAll('.trace-tab')];
+  const panels = [...trace.querySelectorAll('.trace-panel')];
   const replay = trace.querySelector('.trace-replay');
+  let current = panels[0];
   let timers = [];
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
-  function play() {
+  function showAll(panel) {
+    panel.querySelectorAll('.trace-steps li').forEach(s => {
+      s.classList.add('shown'); s.classList.remove('active');
+      if (s.dataset.kind === 'flag') s.classList.add('struck');
+    });
+  }
+  function play(panel) {
     clear();
+    const steps = [...panel.querySelectorAll('.trace-steps li')];
+    if (reduceMotion) { showAll(panel); return; }
     trace.classList.add('armed');
     steps.forEach(s => s.classList.remove('shown', 'active', 'struck'));
-    let t = 350;
+    let t = 300;
     steps.forEach((s, i) => {
       timers.push(setTimeout(() => {
         steps.forEach(x => x.classList.remove('active'));
         s.classList.add('shown', 'active');
       }, t));
       if (s.dataset.kind === 'flag') timers.push(setTimeout(() => s.classList.add('struck'), t + 700));
-      t += s.dataset.kind === 'flag' ? 1300 : 650;
+      t += s.dataset.kind === 'flag' ? 1300 : 620;
       if (i === steps.length - 1) timers.push(setTimeout(() => s.classList.remove('active'), t + 400));
     });
   }
-  if (reduceMotion) {
-    steps.forEach(s => { s.classList.add('shown'); if (s.dataset.kind === 'flag') s.classList.add('struck'); });
-  } else {
-    play();
+  function select(tab) {
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+    panels.forEach(p => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+    current = panels.find(p => !p.hidden);
+    play(current);
   }
-  replay.addEventListener('click', () => {
-    if (reduceMotion) return;
-    play();
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      next.focus(); select(next);
+    });
   });
+  replay.addEventListener('click', () => play(current));
+  panels.slice(1).forEach(showAll);
+  play(current);
 }
 
 // Thesis PDF preview
